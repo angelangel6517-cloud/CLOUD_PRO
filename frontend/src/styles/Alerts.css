@@ -1,0 +1,31 @@
+.alerts-container {
+  padding: 20px;
+  background: #0f172a;
+  min-height: 100vh;
+  color: white;
+}
+
+.alerts-header {
+  margin-bottom: 15px;
+}
+
+.alerts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alert-card {
+  padding: 12px;
+  border-radius: 8px;
+  background: #1e293b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* severity colors */
+.alert-card.low { border-left: 4px solid green; }
+.alert-card.medium { border-left: 4px solid orange; }
+.alert-card.high { border-left: 4px solid red; }
+.alert-card.critical { border-left: 4px solid #ef4444; font-weight: bold; }

@@ -1,0 +1,73 @@
+.threats-container {
+  padding: 20px;
+  background: #0f172a;
+  min-height: 100vh;
+  color: white;
+}
+
+.threats-header {
+  margin-bottom: 15px;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.controls input,
+.controls select {
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+.add-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.table-container {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #334155;
+}
+
+.badge.high { color: red; }
+.badge.medium { color: orange; }
+.badge.low { color: green; }
+.badge.critical { color: red; font-weight: bold; }
+
+.status.active { color: red; }
+.status.resolved { color: green; }
+
+.edit-btn {
+  margin-right: 5px;
+  padding: 5px;
+  background: orange;
+  border: none;
+  cursor: pointer;
+}
+
+.delete-btn {
+  padding: 5px;
+  background: red;
+  color: white;
+  border: none;
+  cursor: pointer;
+}

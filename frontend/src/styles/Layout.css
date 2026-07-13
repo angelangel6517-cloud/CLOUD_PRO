@@ -1,0 +1,22 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* MAIN AREA BELOW NAVBAR */
+.main-section {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* PAGE CONTENT */
+.page-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background: #0f172a;
+  color: white;
+}
