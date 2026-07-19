@@ -2,56 +2,152 @@ import React, { useEffect, useState } from "react";
 import "../styles/Alerts.css";
 
 function Alerts() {
-  const role = localStorage.getItem("role");
 
-  const [alerts, setAlerts] = useState([]);
+    const role = localStorage.getItem("role");
 
-  // 🔥 Simulated real-time alerts
-  useEffect(() => {
-    const data = [
-      { id: 1, message: "⚠ High CPU usage detected", level: "Medium" },
-      { id: 2, message: "🚨 Multiple failed login attempts", level: "High" },
-      { id: 3, message: "🔴 Possible DDoS attack detected", level: "Critical" },
-      { id: 4, message: "🛡 Firewall blocked suspicious IP", level: "Low" },
-    ];
+    const [alerts, setAlerts] = useState([]);
 
-    setAlerts(data);
+    const loadAlerts = () => {
 
-    const interval = setInterval(() => {
-      setAlerts((prev) => [
-        {
-          id: Date.now(),
-          message: "⚡ Live threat detected in system",
-          level: "High",
-        },
-        ...prev.slice(0, 5),
-      ]);
-    }, 5000);
+        fetch("http://localhost:5000/api/alerts")
 
-    return () => clearInterval(interval);
-  }, []);
+            .then(res => res.json())
 
-  return (
-    <div className="alerts-container">
+            .then(data => setAlerts(data))
 
-      <div className="alerts-header">
-        <h2>🚨 Security Alerts</h2>
-        <p>Role: <b>{role}</b></p>
-      </div>
+            .catch(err => console.log(err));
 
-      <div className="alerts-list">
+    };
 
-        {alerts.map((alert) => (
-          <div key={alert.id} className={`alert-card ${alert.level.toLowerCase()}`}>
-            <span>{alert.message}</span>
-            <small>{alert.level}</small>
-          </div>
-        ))}
+    useEffect(() => {
 
-      </div>
+        loadAlerts();
 
-    </div>
-  );
+        const interval = setInterval(loadAlerts, 5000);
+
+        return () => clearInterval(interval);
+
+    }, []);
+
+    const liveAlerts = alerts.filter(
+        alert => alert.status === "Active"
+    );
+
+    return (
+
+        <div className="alerts-container">
+
+            <div className="alerts-header">
+
+                <h2>🚨 Security Alerts</h2>
+
+                <p>
+
+                    Role: <b>{role}</b>
+
+                </p>
+
+            </div>
+
+            <div className="live-alerts">
+
+                <div className="section-title">
+
+                    🔴 Live Alerts
+
+                </div>
+
+                {liveAlerts.length === 0 ? (
+
+                    <p>No active alerts.</p>
+
+                ) : (
+
+                    liveAlerts.map(alert => (
+
+                        <div
+                            key={alert.id}
+                            className={`alert-card ${alert.severity.toLowerCase()}`}
+                        >
+
+                            <div>
+
+                                <h3>{alert.title}</h3>
+
+                                <p>{alert.description}</p>
+
+                            </div>
+
+                            <div className="alert-right">
+
+                                <span>{alert.severity}</span>
+
+                                <small>{alert.time}</small>
+
+                            </div>
+
+                        </div>
+
+                    ))
+
+                )}
+
+            </div>
+
+            <div className="history-section">
+
+                <div className="section-title">
+
+                    📜 Alert History
+
+                </div>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Threat</th>
+
+                            <th>Severity</th>
+
+                            <th>Status</th>
+
+                            <th>Time</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {alerts.map(alert => (
+
+                            <tr key={alert.id}>
+
+                                <td>{alert.title}</td>
+
+                                <td>{alert.severity}</td>
+
+                                <td>{alert.status}</td>
+
+                                <td>{alert.time}</td>
+
+                            </tr>
+
+                        ))}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    );
+
 }
 
 export default Alerts;

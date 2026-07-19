@@ -1,19 +1,28 @@
-@app.route('/login', methods=['POST'])
+from flask import Blueprint, request, jsonify
+from flask_jwt_extended import create_access_token
+from models.user_model import User
+
+auth_bp = Blueprint("auth", __name__)
+
+@auth_bp.route("/login", methods=["POST"])
 def login():
-    email = request.form['email']
-    password = request.form['password']
+    data = request.get_json()
 
-    cur.execute(
-        "SELECT * FROM users WHERE email=%s AND password=%s",
-        (email, password)
-    )
+    email = data.get("email")
+    password = data.get("password")
 
-    user = cur.fetchone()
+    user = User.query.filter_by(email=email, password=password).first()
 
     if user:
-        if user[3] == "admin":
-            return "Admin Dashboard"
-        else:
-            return "User Dashboard"
-    else:
-        return "Invalid login"
+        access_token = create_access_token(identity=user.email)
+
+        return jsonify({
+            "message": "Login successful",
+            "token": access_token,
+            "role": user.role,
+            "name": user.name
+        }), 200
+
+    return jsonify({
+        "message": "Invalid email or password"
+    }), 401

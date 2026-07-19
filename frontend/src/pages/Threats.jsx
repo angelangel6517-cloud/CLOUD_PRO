@@ -8,6 +8,11 @@ function Threats() {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
 
+  // AI Security Assistant
+  const [question, setQuestion] = useState("");
+  const [aiAnswer, setAiAnswer] = useState("");
+  const [loading, setLoading] = useState(false);
+
   const loadThreats = async () => {
     try {
       const response = await fetch(
@@ -130,19 +135,54 @@ function Threats() {
     }
   };
 
-  const filteredThreats = threats.filter((t) => {
-    const matchSearch = t.type
-      .toLowerCase()
-      .includes(search.toLowerCase());
+  // AI Security Assistant
+  const askAI = async () => {
+    if (!question.trim()) return;
 
-    const matchFilter =
-      filter === "All" || t.severity === filter;
+    setLoading(true);
 
-    return matchSearch && matchFilter;
-  });
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/ai/security-assistant",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            question: question,
+          }),
+        }
+      );
 
+      const data = await response.json();
+
+      if (data.answer) {
+        setAiAnswer(data.answer);
+      } else {
+        setAiAnswer("No response received from AI.");
+      }
+    } catch (error) {
+      console.error(error);
+      setAiAnswer("Unable to connect to AI.");
+    }
+
+  setLoading(false);
+};
+
+const filteredThreats = threats.filter((t) => {
+  const matchSearch = t.type
+    .toLowerCase()
+    .includes(search.toLowerCase());
+
+  const matchFilter =
+    filter === "All" || t.severity === filter;
+
+  return matchSearch && matchFilter;
+});
   return (
     <div className="threats-container">
+
       <div className="threats-header">
         <h2>🚨 Threat Monitoring System</h2>
         <p>
@@ -151,20 +191,17 @@ function Threats() {
       </div>
 
       <div className="controls">
+
         <input
           type="text"
           placeholder="Search threats..."
           value={search}
-          onChange={(e) =>
-            setSearch(e.target.value)
-          }
+          onChange={(e) => setSearch(e.target.value)}
         />
 
         <select
           value={filter}
-          onChange={(e) =>
-            setFilter(e.target.value)
-          }
+          onChange={(e) => setFilter(e.target.value)}
         >
           <option value="All">All</option>
           <option value="Low">Low</option>
@@ -181,10 +218,13 @@ function Threats() {
             + Add Threat
           </button>
         )}
+
       </div>
 
       <div className="table-container">
+
         <table>
+
           <thead>
             <tr>
               <th>ID</th>
@@ -195,12 +235,16 @@ function Threats() {
               {role === "admin" && (
                 <th>Action</th>
               )}
+
             </tr>
           </thead>
 
           <tbody>
+
             {filteredThreats.map((t) => (
+
               <tr key={t.id}>
+
                 <td>{t.id}</td>
 
                 <td>{t.type}</td>
@@ -222,31 +266,81 @@ function Threats() {
                 </td>
 
                 {role === "admin" && (
+
                   <td>
+
                     <button
                       className="edit-btn"
-                      onClick={() =>
-                        handleEdit(t)
-                      }
+                      onClick={() => handleEdit(t)}
                     >
                       Edit
                     </button>
 
                     <button
                       className="delete-btn"
-                      onClick={() =>
-                        handleDelete(t.id)
-                      }
+                      onClick={() => handleDelete(t.id)}
                     >
                       Delete
                     </button>
+
                   </td>
+
                 )}
+
               </tr>
+
             ))}
+
           </tbody>
+
         </table>
+
       </div>
+
+      <div className="ai-card">
+
+        <h3>🛡️ Security Assistant</h3>
+
+        <p>
+          Ask cybersecurity-related questions about threats,
+          malware, phishing, ransomware, cloud security,
+          SQL injection, XSS, AWS security, and more.
+        </p>
+
+    <input
+  className="ai-input"
+          type="text"
+          placeholder="Ask a cybersecurity question..."
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "12px",
+            marginTop: "15px"
+          }}
+        />
+
+        <button
+  className="ai-button"
+          onClick={askAI}
+          style={{
+            marginTop: "15px"
+          }}
+        >
+          {loading ? "Thinking..." : "Ask"}
+        </button>
+
+        {aiAnswer && (
+
+         
+          <div className="ai-answer">
+            {aiAnswer}
+          </div>
+
+        )}
+
+      </div>
+
     </div>
   );
 }

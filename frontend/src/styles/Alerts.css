@@ -1,31 +1,217 @@
+/* ==========================================
+   ALERTS PAGE
+========================================== */
+
 .alerts-container {
-  padding: 20px;
-  background: #0f172a;
-  min-height: 100vh;
-  color: white;
+    min-height: 100vh;
+    background: #0f172a;
+    padding: 30px;
+    color: white;
+    font-family: "Segoe UI", sans-serif;
 }
+
+/* ==========================================
+   HEADER
+========================================== */
 
 .alerts-header {
-  margin-bottom: 15px;
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
 }
 
-.alerts-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.alerts-header h2 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+    font-size: 32px;
+}
+
+.alerts-header p {
+    color: #cbd5e1;
+    font-size: 16px;
+}
+
+/* ==========================================
+   SECTION TITLE
+========================================== */
+
+.section-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #38bdf8;
+}
+
+/* ==========================================
+   LIVE ALERTS
+========================================== */
+
+.live-alerts {
+    margin-bottom: 40px;
 }
 
 .alert-card {
-  padding: 12px;
-  border-radius: 8px;
-  background: #1e293b;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    background: #1e293b;
+    padding: 18px 20px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.30);
+    transition: 0.3s;
 }
 
-/* severity colors */
-.alert-card.low { border-left: 4px solid green; }
-.alert-card.medium { border-left: 4px solid orange; }
-.alert-card.high { border-left: 4px solid red; }
-.alert-card.critical { border-left: 4px solid #ef4444; font-weight: bold; }
+.alert-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.40);
+}
+
+.alert-card h3 {
+    margin: 0;
+    color: white;
+    font-size: 18px;
+}
+
+.alert-card p {
+    margin-top: 8px;
+    color: #cbd5e1;
+}
+
+.alert-right {
+    text-align: right;
+}
+
+.alert-right span {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.alert-right small {
+    display: block;
+    color: #94a3b8;
+}
+
+/* ==========================================
+   SEVERITY COLORS
+========================================== */
+
+.low {
+    border-left: 6px solid #22c55e;
+}
+
+.low .alert-right span {
+    background: #22c55e;
+    color: white;
+}
+
+.medium {
+    border-left: 6px solid #facc15;
+}
+
+.medium .alert-right span {
+    background: #facc15;
+    color: black;
+}
+
+.high {
+    border-left: 6px solid #f97316;
+}
+
+.high .alert-right span {
+    background: #f97316;
+    color: white;
+}
+
+.critical {
+    border-left: 6px solid #ef4444;
+}
+
+.critical .alert-right span {
+    background: #ef4444;
+    color: white;
+}
+
+/* ==========================================
+   HISTORY TABLE
+========================================== */
+
+.history-section {
+    margin-top: 30px;
+}
+
+.history-section table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1e293b;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+
+.history-section th {
+    background: #334155;
+    color: white;
+    padding: 16px;
+    text-align: left;
+}
+
+.history-section td {
+    padding: 16px;
+    border-bottom: 1px solid #334155;
+    color: #e2e8f0;
+}
+
+.history-section tr:hover {
+    background: #273449;
+}
+
+.history-section tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==========================================
+   NO ALERTS
+========================================== */
+
+.no-alerts {
+    text-align: center;
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 12px;
+    color: #cbd5e1;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .alert-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .alert-right {
+        text-align: left;
+    }
+
+    .history-section {
+        overflow-x: auto;
+    }
+
+    .history-section table {
+        min-width: 600px;
+    }
+
+    .alerts-header h2 {
+        font-size: 26px;
+    }
+}
