@@ -24,7 +24,7 @@ This project is a Cloud Security Threat Detection System developed to monitor cl
 - MySQL
 - AWS EC2
 - Nginx
-- Linux
+- Amazon Linux
 - Git
 - GitHub
 - OpenRouter AI API
